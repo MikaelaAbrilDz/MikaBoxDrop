@@ -33,7 +33,7 @@ public class Killer : MonoBehaviour
     }
     private void RestartScene()
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(0);
     }
 
     IEnumerator MoveCam(Vector3 targetPos)
