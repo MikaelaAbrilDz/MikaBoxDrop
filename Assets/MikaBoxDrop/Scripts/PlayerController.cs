@@ -26,7 +26,7 @@ public class PlayerController : MonoBehaviour
     {
         if(Camera.main.transform.position.y -2 < tallestBox.position.y)
         {
-            Vector3 newCamPos = new Vector3(Camera.main.transform.position.x, tallestBox.position.y + 2, -10);
+            Vector3 newCamPos = new Vector3(Camera.main.transform.position.x, tallestBox.position.y + 2, -16);
             StartCoroutine(MoveCam(newCamPos));
         }
     }
