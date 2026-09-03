@@ -23,9 +23,12 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
     }
-    private void CheckCam()
+    IEnumerator CheckCam(GameObject box)
     {
-        if(Camera.main.transform.position.y -2 < tallestBox.position.y)
+        yield return new WaitForSeconds(0.8f);
+        if (box.transform.position.y > tallestBox.position.y) tallestBox = box.transform;
+        reachedHeight = tallestBox.position.y;
+        if (Camera.main.transform.position.y -3 < tallestBox.position.y)
         {
             Vector3 newCamPos = new Vector3(Camera.main.transform.position.x, tallestBox.position.y + 2, -16);
             StartCoroutine(MoveCam(newCamPos));
@@ -48,9 +51,7 @@ public class PlayerController : MonoBehaviour
         isDropping = true;
         yield return new WaitForSeconds(1f);
         isDropping = false;
-        if(boxes.Last().transform.position.y > tallestBox.position.y) tallestBox = boxes.Last().transform;
-        reachedHeight = tallestBox.position.y;
-        CheckCam();
+        StartCoroutine (CheckCam(boxes.Last()));
         audioManager.playSFX(3, 1);
         GameObject newBox = Instantiate(boxPrefabs[Random.Range(0, boxPrefabs.Length)], spawn);
         pinzaAnim.SetInteger("Size", (int)newBox.GetComponent<BoxCollider2D>().size.x);
@@ -62,6 +63,7 @@ public class PlayerController : MonoBehaviour
         while ((Camera.main.transform.position - targetPos).magnitude > 0.1f)
         {
             yield return new WaitForSeconds(0.05f);
+            if (isDead) yield break;
             Camera.main.transform.position += (targetPos - Camera.main.transform.position).normalized * 0.05f;
         }
     }
