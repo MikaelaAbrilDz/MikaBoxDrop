@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
     public AudioManager audioManager;
     private Transform tallestBox;
     public float reachedHeight;
+    public bool isDead = false, isDropping = false;
     void Start()
     {
         tallestBox = boxes.Last().transform;
@@ -32,7 +33,7 @@ public class PlayerController : MonoBehaviour
     }
     public void Drop()
     {
-        if (boxes.Last().GetComponent<Rigidbody2D>().linearVelocity.magnitude > 0.01f) return;
+        if (isDead || isDropping) return;
         pinzaAnim.SetInteger("Size", 0);
         Invoke(nameof(RealDrop), 0.1f);
     }
@@ -44,11 +45,9 @@ public class PlayerController : MonoBehaviour
     }
     IEnumerator NextBox(GameObject box)
     {
+        isDropping = true;
         yield return new WaitForSeconds(1f);
-        while (box.GetComponent<Rigidbody2D>().linearVelocity.magnitude > 0.01f)
-        {
-            yield return new WaitForEndOfFrame();
-        }
+        isDropping = false;
         if(boxes.Last().transform.position.y > tallestBox.position.y) tallestBox = boxes.Last().transform;
         reachedHeight = tallestBox.position.y;
         CheckCam();
@@ -56,7 +55,6 @@ public class PlayerController : MonoBehaviour
         GameObject newBox = Instantiate(boxPrefabs[Random.Range(0, boxPrefabs.Length)], spawn);
         pinzaAnim.SetInteger("Size", (int)newBox.GetComponent<BoxCollider2D>().size.x);
         newBox.tag = "Box";
-        boxes.Last().tag = "OldBox";
         boxes.Add(newBox);
     }
     IEnumerator MoveCam(Vector3 targetPos)

@@ -19,10 +19,12 @@ public class Killer : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Box"))
         {
+            if (playerController.isDead) return;
             playerController.audioManager.playSFX(4, 1);
             music.Pause();
             resetMenu.SetActive(true);
             finishText.text = "You dropped " + playerController.boxes.Count + " boxes and reached " + playerController.reachedHeight.ToString("f2") + " meters!";
+            playerController.isDead = true;
             StartCoroutine(MoveCam(camOrigin));
         }
 
