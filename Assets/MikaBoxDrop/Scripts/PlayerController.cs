@@ -52,7 +52,7 @@ public class PlayerController : MonoBehaviour
         yield return new WaitForSeconds(1f);
         isDropping = false;
         StartCoroutine (CheckCam(boxes.Last()));
-        audioManager.playSFX(3, 1);
+        audioManager.playSFX(3, .25f);
         GameObject newBox = Instantiate(boxPrefabs[Random.Range(0, boxPrefabs.Length)], spawn);
         pinzaAnim.SetInteger("Size", (int)newBox.GetComponent<BoxCollider2D>().size.x);
         newBox.tag = "Box";

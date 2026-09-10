@@ -1904,7 +1904,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d6277d44bad1f4d48ba0bf206455212f, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.255
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -2732,7 +2732,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -3202,9 +3202,12 @@ MonoBehaviour:
   boxPrefabs:
   - {fileID: 3551618883048599003, guid: 5d9c2f3eaff29e24cab72a13526a0482, type: 3}
   - {fileID: 3551618883048599003, guid: 8ca14c8543990b743ba4670690d2f965, type: 3}
+  - {fileID: 3551618883048599003, guid: 225e90eb7eec692439d66c2e9dcf50e5, type: 3}
   spawn: {fileID: 776752546}
   audioManager: {fileID: 1917330757}
   reachedHeight: 0
+  isDead: 0
+  isDropping: 0
 --- !u!4 &2111311491
 Transform:
   m_ObjectHideFlags: 0

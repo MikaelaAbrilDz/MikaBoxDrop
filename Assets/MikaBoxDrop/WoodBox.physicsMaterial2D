@@ -6,6 +6,9 @@ PhysicsMaterial2D:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Box
+  m_Name: WoodBox
+  serializedVersion: 2
   friction: 3
   bounciness: 0.15
+  m_FrictionCombine: 0
+  m_BounceCombine: 0

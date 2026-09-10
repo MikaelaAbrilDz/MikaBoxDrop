@@ -5,6 +5,6 @@ public class Pinza : MonoBehaviour
     [SerializeField] AudioManager audioManager;
     public void Open()
     {
-        audioManager.playSFX(2, 1);
+        audioManager.playSFX(2, .25f);
     }
 }
